@@ -159,9 +159,9 @@ resource "azurerm_network_watcher_flow_log" "flow_logs" {
   resource_group_name  = var.resource_group_name
   name                 = "${each.key}-flow-log"
 
-  network_security_group_id = try(azurerm_network_security_group.nsgs[try(each.value.network_security_group_keys[0], "")].id, null)
-  storage_account_id        = var.flow_logs_storage_account_id
-  enabled                   = true
+  target_resource_id = try(azurerm_network_security_group.nsgs[try(each.value.network_security_group_keys[0], "")].id, null)
+  storage_account_id = var.flow_logs_storage_account_id
+  enabled            = true
 
   retention_policy {
     enabled = true
@@ -200,11 +200,10 @@ resource "azurerm_monitor_diagnostic_setting" "vnet_diagnostics" {
     }
   }
 
-  dynamic "metric" {
-    for_each = var.diagnostic_settings.metrics
+  dynamic "enabled_metric" {
+    for_each = [for m in var.diagnostic_settings.metrics : m if m.enabled]
     content {
-      category = metric.value.category
-      enabled  = metric.value.enabled
+      category = enabled_metric.value.category
     }
   }
 }
@@ -219,7 +218,12 @@ resource "azurerm_subnet" "subnets" {
   address_prefixes     = each.value.address_prefixes
 
   # Service endpoints
-  service_endpoints = try(each.value.service_endpoints, [])
+  dynamic "service_endpoint" {
+    for_each = try(each.value.service_endpoints, [])
+    content {
+      service = service_endpoint.value
+    }
+  }
 
   # Delegation
   dynamic "delegation" {

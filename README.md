@@ -4,7 +4,7 @@
 
 # azure-virtual-network-module
 
-**Azure Virtual Network Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure Virtual Network Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-virtual-network-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-virtual-network-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -29,7 +29,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "virtual_network" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-virtual-network-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-virtual-network-module.git?ref=v2.0.0"
 
   # required inputs
   address_space       = []
@@ -45,7 +45,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "virtual_network" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-virtual-network-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-virtual-network-module.git?ref=v2.0.0"
 
   name                = "vnet-prod-westeurope-001"
   location            = "westeurope"
@@ -69,7 +69,7 @@ module "virtual_network" {
 
 ```hcl
 module "virtual_network" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-virtual-network-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-virtual-network-module.git?ref=v2.0.0"
 
   name                = "vnet-prod-westeurope-001"
   location            = "westeurope"
@@ -263,15 +263,15 @@ MIT
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
 
 ## Modules
 
@@ -280,7 +280,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_management_lock.vnet_lock](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/management_lock) | resource |
 | [azurerm_monitor_diagnostic_setting.vnet_diagnostics](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_diagnostic_setting) | resource |
 | [azurerm_nat_gateway.nat_gateways](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/nat_gateway) | resource |
@@ -304,7 +304,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_address_space"></a> [address\_space](#input\_address\_space) | Address space for the Virtual Network | `list(string)` | n/a | yes |
 | <a name="input_create_resource_group"></a> [create\_resource\_group](#input\_create\_resource\_group) | Create resource group if it doesn't exist | `bool` | `false` | no |
 | <a name="input_ddos_protection_plan_id"></a> [ddos\_protection\_plan\_id](#input\_ddos\_protection\_plan\_id) | ID of DDoS Protection Plan | `string` | `null` | no |
@@ -334,7 +334,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_address_space"></a> [address\_space](#output\_address\_space) | Virtual Network address space |
 | <a name="output_id"></a> [id](#output\_id) | Virtual Network resource ID |
 | <a name="output_name"></a> [name](#output\_name) | Virtual Network name |
